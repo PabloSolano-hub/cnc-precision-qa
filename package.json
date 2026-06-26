@@ -1,0 +1,22 @@
+{
+  "name": "cnc-precision-qa",
+  "version": "1.0.0",
+  "description": "QA Automation Suite for CNC Precision Hub — E2E & API tests with Playwright and TypeScript",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:api": "playwright test --project=api",
+    "test:evidence": "EVIDENCE_MODE=true playwright test",
+    "test:evidence:smoke": "EVIDENCE_MODE=true playwright test --grep @smoke",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "dotenv": "^16.5.0",
+    "typescript": "^5.8.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
