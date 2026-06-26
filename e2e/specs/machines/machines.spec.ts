@@ -39,12 +39,11 @@ test.describe('Máquinas', () => {
     // Then o diálogo de criação com tabs é exibido
     await page.getByRole('button', { name: /nova máquina/i }).click();
 
-    const dialog = page.getByRole('dialog');
-    await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole('tab').first()).toBeVisible();
+    await expect(page.getByText('Nova Máquina').first()).toBeVisible();
+    await expect(page.getByRole('tab', { name: /básico/i })).toBeVisible();
 
-    await dialog.getByRole('button', { name: /cancelar/i }).click();
-    await expect(dialog).not.toBeVisible();
+    await page.getByRole('button', { name: /cancelar/i }).click();
+    await expect(page.getByText('Nova Máquina').first()).not.toBeVisible();
   });
 
   test('deve impedir criação de máquina sem campos obrigatórios', async () => {
@@ -54,15 +53,13 @@ test.describe('Máquinas', () => {
     // When tenta salvar sem preencher os campos obrigatórios
     // Then o diálogo permanece aberto (validação impede o fechamento)
     await page.getByRole('button', { name: /nova máquina/i }).click();
+    await expect(page.getByRole('tab', { name: /básico/i })).toBeVisible();
 
-    const dialog = page.getByRole('dialog');
-    await expect(dialog).toBeVisible();
+    await page.getByRole('button', { name: /salvar/i }).click();
 
-    await dialog.getByRole('button', { name: /salvar/i }).click();
+    await expect(page.getByRole('tab', { name: /básico/i })).toBeVisible();
 
-    await expect(dialog).toBeVisible();
-
-    await dialog.getByRole('button', { name: /cancelar/i }).click();
+    await page.getByRole('button', { name: /cancelar/i }).click();
   });
 
   test('deve exibir cards de máquinas existentes com status', async () => {

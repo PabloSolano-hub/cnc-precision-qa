@@ -39,12 +39,11 @@ test.describe('Orçamentos', () => {
     // Then o diálogo de criação é exibido com tabs
     await page.getByRole('button', { name: /nov[oa]/i }).click();
 
-    const dialog = page.getByRole('dialog');
-    await expect(dialog).toBeVisible();
-    await expect(dialog.getByText('Informações básicas')).toBeVisible();
+    await expect(page.getByText('Novo Orçamento')).toBeVisible();
+    await expect(page.getByText('Informações básicas')).toBeVisible();
 
-    await dialog.getByRole('button', { name: /cancelar/i }).click();
-    await expect(dialog).not.toBeVisible();
+    await page.getByRole('button', { name: /cancelar/i }).click();
+    await expect(page.getByText('Novo Orçamento')).not.toBeVisible();
   });
 
   test('deve impedir submissão de orçamento sem campos obrigatórios', async () => {
@@ -54,15 +53,13 @@ test.describe('Orçamentos', () => {
     // When tenta salvar sem preencher campos obrigatórios
     // Then o diálogo permanece aberto (validação impede o fechamento)
     await page.getByRole('button', { name: /nov[oa]/i }).click();
+    await expect(page.getByText('Novo Orçamento')).toBeVisible();
 
-    const dialog = page.getByRole('dialog');
-    await expect(dialog).toBeVisible();
+    await page.getByRole('button', { name: /salvar/i }).click();
 
-    await dialog.getByRole('button', { name: /salvar/i }).click();
+    await expect(page.getByText('Novo Orçamento')).toBeVisible();
 
-    await expect(dialog).toBeVisible();
-
-    await dialog.getByRole('button', { name: /cancelar/i }).click();
+    await page.getByRole('button', { name: /cancelar/i }).click();
   });
 
   test('deve exibir cards de orçamentos existentes', async () => {

@@ -36,14 +36,14 @@ test.describe('Ordens de Serviço', () => {
     // Scenario: Abertura do formulário de nova OS
     // Given o usuário está na listagem de ordens de serviço
     // When clica no botão de adicionar
-    // Then o diálogo de criação é exibido
+    // Then o diálogo de criação é exibido com tabs
     await page.getByRole('button', { name: /nov[oa]/i }).click();
 
-    const dialog = page.getByRole('dialog');
-    await expect(dialog).toBeVisible();
+    await expect(page.getByText('Nova Ordem de Serviço')).toBeVisible();
+    await expect(page.getByText('Informações básicas')).toBeVisible();
 
-    await dialog.getByRole('button', { name: /cancelar/i }).click();
-    await expect(dialog).not.toBeVisible();
+    await page.getByRole('button', { name: /cancelar/i }).click();
+    await expect(page.getByText('Nova Ordem de Serviço')).not.toBeVisible();
   });
 
   test('deve impedir submissão de OS sem campos obrigatórios', async () => {
@@ -53,15 +53,13 @@ test.describe('Ordens de Serviço', () => {
     // When tenta salvar sem preencher campos obrigatórios
     // Then o diálogo permanece aberto (validação impede o fechamento)
     await page.getByRole('button', { name: /nov[oa]/i }).click();
+    await expect(page.getByText('Nova Ordem de Serviço')).toBeVisible();
 
-    const dialog = page.getByRole('dialog');
-    await expect(dialog).toBeVisible();
+    await page.getByRole('button', { name: /salvar/i }).click();
 
-    await dialog.getByRole('button', { name: /salvar/i }).click();
+    await expect(page.getByText('Nova Ordem de Serviço')).toBeVisible();
 
-    await expect(dialog).toBeVisible();
-
-    await dialog.getByRole('button', { name: /cancelar/i }).click();
+    await page.getByRole('button', { name: /cancelar/i }).click();
   });
 
   test('deve exibir badges de status nas ordens de serviço', async () => {
